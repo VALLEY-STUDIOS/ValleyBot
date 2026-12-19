@@ -141,3 +141,16 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Estado de execução (banco, logs, anexos, temporários)
+data/
+
+# Credenciais: a própria pasta tem um .gitignore que ignora tudo, exceto os
+# modelos (*.example*) e a documentação. Ver credentials/.gitignore.
+
+# Configuração legada na raiz — mantenha fora do git
+config.json
+
+# Backups do proto e artefatos locais
+backups/
+*.bak

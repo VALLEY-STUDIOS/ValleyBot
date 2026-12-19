@@ -1,6 +1,11 @@
 #!/bin/bash
+# Instala as dependências do bot.
+# Uso: bash install.sh [--force]
+#   sem --force: só instala se node_modules ainda não existir.
+#   --force:     reinstala do zero (pode substituir o baileys-mod local, veja README).
 
-# Verifica Node.js
+set -u
+
 if ! command -v node &> /dev/null; then
     echo "❌ Node.js não encontrado."
     exit 1
@@ -13,28 +18,28 @@ if [ "$NODE_VERSION" -lt 20 ]; then
     exit 1
 fi
 
-# Verifica npm
 if ! command -v npm &> /dev/null; then
     echo "❌ npm não encontrado."
     exit 1
 fi
 
-# Verifica Yarn
-if ! command -v yarn &> /dev/null; then
-    npm install -g yarn
+FORCE=0
+[ "${1:-}" = "--force" ] && FORCE=1
 
-    if ! command -v yarn &> /dev/null; then
-        echo "❌ Falha ao instalar Yarn."
-        exit 1
-    fi
+if [ -d node_modules ] && [ "$FORCE" -eq 0 ]; then
+    echo "✅ node_modules já existe — nada a instalar (use --force para reinstalar)."
+    exit 0
 fi
 
-# Instala dependências
-yarn --ignore-scripts --no-bin-links --force
+if [ -f package-lock.json ]; then
+    npm ci || npm install
+else
+    npm install
+fi
 
 if [ $? -ne 0 ]; then
-    echo "❌ Erro ao executar Yarn."
+    echo "❌ Falha ao instalar as dependências."
     exit 1
 fi
 
-echo "✅ Concluído."
+echo "✅ Concluído. Inicie com: bash start.sh"
