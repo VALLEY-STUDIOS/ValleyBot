@@ -1,0 +1,13 @@
+{
+  "prefix": ["&"],
+  "dono": ["5511999999999"],
+  "groupMetaCacheTTL": 60,
+  "frases_negado": [
+    "Mensagem enviada quando alguém sem permissão tenta usar um comando restrito."
+  ],
+  "webrtc": {
+    "targetUrl": "https://exemplo.com/",
+    "token": "troque-este-token",
+    "iceServers": ["stun:stun.l.google.com:19302"]
+  }
+}
