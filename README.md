@@ -49,7 +49,7 @@ src/
   main.js           entrada: flags de linha de comando e boot
   bot.js            aplicação: carrega comandos/plugins, conecta, despacha
   core/             infraestrutura (contexto, roteador, ações, logger, paths, ...)
-  services/         regras de negócio (accounts, browser, p2p, rich, proto, ...)
+  services/         regras de negócio (browser, p2p, rich, proto, ...)
   data/             estado de execução: sessão, banco, logs, anexos, backups, plugins
 config/             config.json + config.example.json (fora do git)
 assets/             imagens usadas nos menus
@@ -121,7 +121,6 @@ assets/             imagens usadas nos menus
 
 | comando | aliases | perm. | descrição |
 |---|---|---|---|
-| `conta [qtd] [min] [max] [ping]` | `account`, `contas` | owner | criação de contas em lote |
 | `nav [start\|end\|goto\|print\|vnc\|vncend]` | `browser`, `navegador` | owner | navegador e VNC |
 
 ### fun
@@ -260,7 +259,6 @@ O `api` do plugin expõe `config`, `logger`, `events`, `scheduler`, `registry`,
 | serviço | responsabilidade |
 |---|---|
 | `services/database.js` | banco em arquivo `.rdb` (`src/data/db`) |
-| `services/accounts` | criação de contas via `/create.sock` |
 | `services/browser` | puppeteer (abrir, navegar, print, fechar) |
 | `services/browser/vnc.js` | x11vnc + firewall + expiração |
 | `services/p2p` | WebRTC/WebView (`webview.js`, `answer.js`) |

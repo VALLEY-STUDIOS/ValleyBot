@@ -299,7 +299,14 @@ export class Bot {
       await this.connect();
     }
 
+    const local = await this.#loadLocal();
+    await local?.start?.(this);
+
     return this;
+  }
+
+  async #loadLocal() {
+    return import("./local/index.js").catch(() => null);
   }
 
   async reload() {
@@ -313,6 +320,8 @@ export class Bot {
 
   async stop() {
     this.logger.info("[bot] encerrando...");
+    const local = await this.#loadLocal();
+    local?.stop?.(this);
     this.scheduler.stopAll();
     await this.plugins.stop();
     await this.connection?.stop();
